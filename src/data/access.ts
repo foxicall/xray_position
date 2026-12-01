@@ -2,18 +2,21 @@ import { lessonsSchema, type Lesson, type Region } from './schema';
 import type { Entitlement } from '../components/billing';
 
 const prefix = 'xray-position/pack/';
-interface PackEntitlement extends Entitlement {
-  scope?: string;
+export interface ContentEntitlement extends Entitlement {
+  publicPreview?: boolean;
 }
 
-function scopeOf(entitlement: PackEntitlement) {
+function scopeOf(entitlement: ContentEntitlement) {
   return entitlement.qa ? 'qa' : entitlement.scope;
 }
-export const supportsContentPack = (entitlement: PackEntitlement) => Boolean(scopeOf(entitlement));
+export const supportsContentPack = (entitlement: ContentEntitlement) => Boolean(scopeOf(entitlement));
 
-export async function loadPro(entitlement: PackEntitlement): Promise<Lesson[]> {
+export async function loadPro(entitlement: ContentEntitlement): Promise<Lesson[]> {
   if (entitlement.status !== 'active') return [];
   if (import.meta.env.VITE_READONLY_DEPLOY === '1') {
+    if (import.meta.env.VITE_READONLY_PUBLIC_PREVIEW === '1' && entitlement.publicPreview) {
+      return lessonsSchema.parse((await import('./expanded')).expanded);
+    }
     if (import.meta.env.VITE_READONLY_FIXTURE === '1' && entitlement.qa) {
       return lessonsSchema.parse((await import('./expanded')).expanded);
     }
@@ -30,7 +33,7 @@ export async function loadPro(entitlement: PackEntitlement): Promise<Lesson[]> {
   return lessonsSchema.parse((await response.json()).cases);
 }
 
-export function cacheContentPack(region: Region, lessons: Lesson[], entitlement: PackEntitlement) {
+export function cacheContentPack(region: Region, lessons: Lesson[], entitlement: ContentEntitlement) {
   const scope = scopeOf(entitlement);
   if (entitlement.status !== 'active' || !scope) return false;
   try {
@@ -41,7 +44,7 @@ export function cacheContentPack(region: Region, lessons: Lesson[], entitlement:
   }
 }
 
-export function clearContentPacks(entitlement: PackEntitlement) {
+export function clearContentPacks(entitlement: ContentEntitlement) {
   const scope = scopeOf(entitlement);
   if (!scope) return;
   try {
@@ -51,7 +54,7 @@ export function clearContentPacks(entitlement: PackEntitlement) {
   }
 }
 
-export function offlineLessons(entitlement: PackEntitlement): Lesson[] {
+export function offlineLessons(entitlement: ContentEntitlement): Lesson[] {
   const scope = scopeOf(entitlement);
   if (entitlement.status !== 'active' || !scope) return [];
   try {

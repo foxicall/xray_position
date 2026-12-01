@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 
 const base = process.argv[2] ?? '/xray_position/';
+const publicPreview = process.argv[3] === '1';
 assert.match(base, /^\/(?:[A-Za-z0-9._-]+\/)*$/);
 const output = new URL('../dist/', import.meta.url);
 const read = (file) => readFile(new URL(file, output), 'utf8');
@@ -28,7 +29,9 @@ for (const name of ['index.html', 'manifest.webmanifest', 'media/chest-pa.jpg', 
   'media/chest-bones.webp', 'media/knee-bones.webp', 'media/chest-bones.glb', 'media/knee-bones.glb']) {
   assert(precache.files.includes(name), `Missing precache entry: ${name}`);
 }
-assert(javascript.every((name) => !name.startsWith('expanded-')), 'Private content fixture must stay out of Pages');
+const expanded = javascript.filter((name) => name.startsWith('expanded-'));
+assert.equal(expanded.length, publicPreview ? 1 : 0,
+  publicPreview ? 'Missing public preview lessons' : 'Expanded lessons must stay out of the free edition');
 assert(scripts.every((code) => !/\/api\/(?:billing|content\/pro)/.test(code)), 'Account or payment endpoint is present in Pages');
 
-console.log(`Verified static PWA artifact for ${base}: install manifest, core offline media, and isolated deployment bundle.`);
+console.log(`Verified static PWA artifact for ${base}: install manifest, core offline media, and ${publicPreview ? 'all-case public preview' : 'free edition'} with no account endpoints.`);

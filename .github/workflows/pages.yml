@@ -20,6 +20,7 @@ jobs:
     env:
       VITE_READONLY_DEPLOY: '1'
       VITE_READONLY_FIXTURE: '0'
+      VITE_READONLY_PUBLIC_PREVIEW: '1'
       VITE_BILLING_QA: '0'
     steps:
       - uses: actions/checkout@v4
@@ -34,7 +35,7 @@ jobs:
       - run: npm run build -- --base="${PAGES_BASE_PATH%/}/"
         env:
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
-      - run: node scripts/verify-pages.mjs "${PAGES_BASE_PATH%/}/"
+      - run: node scripts/verify-pages.mjs "${PAGES_BASE_PATH%/}/" "$VITE_READONLY_PUBLIC_PREVIEW"
         env:
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
       - uses: actions/upload-pages-artifact@v3

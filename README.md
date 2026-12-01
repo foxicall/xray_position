@@ -45,6 +45,8 @@ PWA 安裝與 Service Worker 需 HTTPS 或本機 localhost。首次連線完成�
 
 ## 公開 PWA 部署
 
+公開站目前開放全部 47 案試閱，並可下載分區離線包。 [投照筆記](https://foxicall.github.io/xray_position/)
+
 GitHub Pages 使用 [部署工作流程](.github/workflows/pages.yml)。儲存庫管理員在 **Settings → Pages → Build and deployment → Source** 選擇 **GitHub Actions** 後，可從 **Actions → Deploy PWA to GitHub Pages** 執行工作流程。之後推送到 `main` 會更新站點。
 
 工作流程使用站點的實際 base path，並驗證 manifest、Service Worker 預快取及公開建置內容。本機重現 GitHub 專案頁面 base path 的方式如下。
@@ -52,12 +54,12 @@ GitHub Pages 使用 [部署工作流程](.github/workflows/pages.yml)。儲存�
 ```bash
 npm ci
 npm run typecheck
-VITE_READONLY_DEPLOY=1 npm run build -- --base=/xray_position/
-node scripts/verify-pages.mjs /xray_position/
+VITE_READONLY_DEPLOY=1 VITE_READONLY_PUBLIC_PREVIEW=1 npm run build -- --base=/xray_position/
+node scripts/verify-pages.mjs /xray_position/ 1
 npm run preview -- --base=/xray_position/
 ```
 
-唯讀版提供兩個免費案例和 47 案索引。Pro 正文與區域離線下載需要另一個具帳戶權限的部署。唯讀建置只用 `VITE_READONLY_DEPLOY` 設定模式。站名及授權日期取自專案資料，快取版本由建置內容雜湊產生。
+靜態站以 `VITE_READONLY_DEPLOY=1` 運作，省略帳戶與付款連線。`VITE_READONLY_PUBLIC_PREVIEW=1` 使全部教材及分區離線包暫時開放。日後將工作流程的試閱旗標設為 `0` 並重新部署，即恢復兩個免費案例與 47 案索引。站名及授權日期取自專案資料，快取版本由建置內容雜湊產生。
 
 如需本機檢查全部案例與離線素材，可將 `VITE_READONLY_DEPLOY=1` 與 `VITE_READONLY_FIXTURE=1` 合用，輸出到單獨的測試目錄。該建置包含 Pro 正文，僅供本機驗證。
 

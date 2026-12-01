@@ -2,15 +2,15 @@ import './styles/app.css';
 import { icon } from './components/icons';
 import { esc, imageSource, link, required } from './components/html';
 import { dialog } from './components/dialog';
-import { createBilling, type Entitlement } from './components/billing';
-import { contentFixture, readOnly } from './data/release';
+import { createBilling } from './components/billing';
+import { contentFixture, publicPreview, readOnly } from './data/release';
 import { bookmark, renderStudy, title, toggle, layerLabels, viewLabels } from './components/study';
 import { connectRadiograph, radiographMarkup } from './components/radiograph';
 import type { Layer, View, PoseViewer } from './components/pose';
 import { core } from './data/core';
 import generated from './data/catalog.generated.json';
 import { anatomyAssets, anatomyFor, imageAssets, mediaFor, radiographFor, resourceURL } from './data/assets';
-import { loadPro, offlineLessons, cacheContentPack, clearContentPacks, supportsContentPack } from './data/access';
+import { loadPro, offlineLessons, cacheContentPack, clearContentPacks, supportsContentPack, type ContentEntitlement } from './data/access';
 import { catalogSchema, lessonsSchema, regions, regionSchema, type AssetAudit, type CatalogEntry, type Lesson } from './data/schema';
 import { study } from './state';
 import { installApp, offlinePackStatus, onPwaStateChange, pwaState, registerPwa, saveOfflinePack } from './pwa';
@@ -25,9 +25,11 @@ const regionFilter = required<HTMLSelectElement>('#region-filter');
 const progressFilter = required<HTMLSelectElement>('#progress-filter');
 const announcement = required('#announcement');
 const billing = readOnly ? undefined : createBilling(() => { void updateEntitlement(); });
-const state = (): Entitlement => billing?.entitlement() ?? (contentFixture
-  ? { status: 'active', qa: true }
-  : { status: 'free', qa: false });
+const state = (): ContentEntitlement => {
+  if (billing) return billing.entitlement();
+  if (publicPreview) return { status: 'active', qa: false, publicPreview: true, scope: 'public-preview' };
+  return contentFixture ? { status: 'active', qa: true } : { status: 'free', qa: false };
+};
 
 let entry = catalog[0];
 let filter = 'all';
@@ -82,7 +84,7 @@ function renderLibrary() {
       ? searchable(item.code).split(' ').includes(word)
       : text.includes(word));
   });
-  required('#lesson-count').textContent = `${filtered.length} 個投照`;
+  required('#lesson-count').textContent = `${filtered.length} 個投照${publicPreview ? '・開放試閱' : ''}`;
   const row = (item: CatalogEntry) => {
     const progress = study.answer(item.id);
     const extra = item.pro && !proActive() ? ' · Pro' : progress?.correct ? ' · 已完成' : progress ? ' · 需複習' : '';
@@ -165,7 +167,7 @@ function renderLocked() {
     message = '目前 Pro 權限已到期或需要驗證。同步購買狀態後可恢復查閱。';
     action = '<button class="button primary" data-action="billing">恢復或續訂</button>';
   }
-  if (readOnly && !contentFixture) {
+  if (readOnly && !contentFixture && !publicPreview) {
     message = '公開版提供胸部 PA 與膝關節 AP。這個投照可在全身索引中查找。';
     action = '';
   }
@@ -362,13 +364,14 @@ function packButtons(trigger: HTMLElement, selected = entry.region) {
     <div id="install-guide">${installInstructions()}</div>
     <h3>離線教材</h3>
     <p id="offline-availability">${pwa.ready ? '已啟用離線功能。兩個免費核心投照可離線查閱。' : '連線載入一次後，可保存兩個免費核心投照。'}</p>
-    ${!readOnly || contentFixture ? `<form id="offline-pack">
-      <label>Pro 區域教材<select name="region" aria-label="離線教材區域">
+    ${!readOnly || contentFixture || publicPreview ? `<form id="offline-pack">
+      <label>${publicPreview ? '分區教材' : 'Pro 區域教材'}<select name="region" aria-label="離線教材區域">
       ${Object.entries(regions).map(([id, label]) => `<option value="${id}" ${id === selected ? 'selected' : ''}>${label}</option>`).join('')}
       </select></label>
       ${allowed && pwa.ready && pwa.online ? '<button class="button primary" type="submit">儲存此區域</button>' : ''}
     </form>
-    ${proActive() ? '<p>離線 Pro 教材可用到權限期限或需要重新上線驗證為止。</p>' :
+    ${publicPreview ? '<p>全身教材目前開放試閱。可選擇區域儲存，方便離線查閱。</p>' :
+      proActive() ? '<p>離線 Pro 教材可用到權限期限或需要重新上線驗證為止。</p>' :
       '<button class="button" data-action="billing">比較 Pro 離線方案</button>'}` : ''}
     <p class="pack-result" aria-live="polite"></p>
   </div>`, 'offline', trigger);
@@ -385,7 +388,7 @@ async function updatePackStatus() {
     const { cached, total } = await offlinePackStatus(list.flatMap(({ id }) => mediaFor(id)));
     const stored = offlineLessons(state()).filter((item) => item.region === region.data).length;
     if (form.isConnected && new FormData(form).get('region') === region.data) {
-      required('.pack-result', dialog.node).textContent = `此裝置已儲存 ${stored} 個 Pro 教材、${cached}／${total} 個素材。`;
+      required('.pack-result', dialog.node).textContent = `此裝置已儲存 ${stored} 個教材、${cached}／${total} 個素材。`;
     }
   } catch {
     if (form.isConnected) required('.pack-result', dialog.node).textContent = '此瀏覽器目前無法查詢儲存空間。';
