@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#eef3f3">
+    <meta name="description" content="繁體中文 X 光擺位圖譜。對照 3D 骨骼、中心射線與真實 X 光影像，學習胸部 PA 與膝關節 AP。">
+    <link rel="manifest" href="%BASE_URL%manifest.webmanifest">
+    <link rel="apple-touch-icon" href="%BASE_URL%icons/apple-touch-icon.png">
+    <title>投照筆記｜X 光擺位圖譜</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳至教材</a>
+    <header class="topbar">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M5 10V5h5m12 0h5v5M5 22v5h5m12 0h5v-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="m10 10 12 12m0-12L10 22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="16" r="2.7" fill="#153536" stroke="currentColor" stroke-width="1.3"/></svg>
+        </span>
+        <span>投照筆記<small>X 光擺位圖譜</small></span>
+      </a>
+      <div class="topbar-actions">
+        <button class="button top-action" data-action="offline"></button>
+        <button class="button top-action" data-action="credits"></button>
+        <button class="button" data-action="billing"></button>
+      </div>
+    </header>
+    <div class="workspace">
+      <aside class="sidebar" aria-label="教材索引">
+        <div class="sidebar-head">
+          <h2>擺位索引</h2>
+          <span id="lesson-count" class="muted"></span>
+          <button class="button compact-index-toggle" data-action="catalog-expand" aria-expanded="false" aria-controls="lesson-nav">展開索引</button>
+        </div>
+        <div class="search-field">
+          <span id="search-icon" aria-hidden="true"></span>
+          <input id="lesson-search" type="search" placeholder="搜尋部位、投照、錯誤…" aria-label="搜尋投照教材" aria-keyshortcuts="/" autocomplete="off">
+        </div>
+        <div class="library-filter" aria-label="篩選教材">
+          <button data-filter="all" aria-pressed="true">全部</button>
+          <button data-filter="saved" aria-pressed="false">已收藏</button>
+          <button data-filter="recent" aria-pressed="false">近期</button>
+        </div>
+        <div class="scope-controls">
+          <select id="region-filter" aria-label="依解剖區域篩選"></select>
+          <select id="progress-filter" aria-label="依測驗進度篩選">
+            <option value="all">所有進度</option>
+            <option value="complete">已完成</option>
+            <option value="review">需複習</option>
+            <option value="new">未測驗</option>
+          </select>
+        </div>
+        <nav id="lesson-nav" aria-label="投照教材"></nav>
+      </aside>
+      <main id="main" class="sheet" tabindex="-1"></main>
+    </div>
+    <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+    <div class="sr-only" role="status" id="announcement"></div>
+    <noscript><p class="noscript">啟用 JavaScript 即可查看擺位教材與互動影像。</p></noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

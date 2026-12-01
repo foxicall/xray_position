@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "投照筆記｜X 光擺位圖譜",
+  "short_name": "投照筆記",
+  "description": "繁體中文全身 X 光擺位教學與影像圖譜",
+  "lang": "zh-TW",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef3f3",
+  "theme_color": "#eef3f3",
+  "categories": ["education", "medical", "reference"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

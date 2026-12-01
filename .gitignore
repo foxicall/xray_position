@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.taste-skill/
+
+src/data/catalog.generated.json
+.env*
+!.env.example
+server/private/
+*.log
+.DS_Store
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+vite.config.*.timestamp-*

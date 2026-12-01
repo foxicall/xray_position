@@ -1,0 +1,44 @@
+.billing-dialog {
+  width: min(680px, calc(100% - 28px));
+  max-height: calc(100svh - 28px);
+  padding: 0;
+  background: var(--surface, #fff);
+  color: var(--ink, #192827);
+  border: 1px solid var(--border, #dce5e5);
+  border-radius: 14px;
+}
+
+.billing-dialog::backdrop { background: #101c1bbe; }
+.billing-header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--rule, #e8eeee); background: var(--surface, #fff); padding: 12px 18px; }
+.billing-header h2 { margin: 0; font-size: 20px; }
+.billing-close { min-width: 44px; min-height: 44px; padding: 0; }
+.billing-body { padding: 18px 20px; display: grid; gap: 16px; line-height: 1.6; font-size: 14px; }
+.billing-body p, .billing-compare, .billing-compare dd { margin: 0; }
+.billing-dialog .button { min-height: 44px; white-space: normal; }
+.billing-note, .billing-message, .billing-status small, .billing-compare dd, .billing-qa p { color: var(--muted, #536565); }
+.billing-message:empty { display: none; }
+.billing-status { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; background: var(--raised, #f6f8f8); border-radius: 7px; }
+.billing-status small { display: block; overflow-wrap: anywhere; }
+.billing-compare { display: grid; gap: 8px; }
+.billing-compare > div { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 8px; }
+.billing-compare dt { font-weight: 600; }
+.billing-prices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.billing-price { display: grid; grid-template-rows: auto 1fr auto; gap: 7px; padding: 12px; border: 1px solid var(--border, #dce5e5); border-radius: 7px; }
+.billing-price h3 { margin: 0; font-size: 15px; }
+.billing-price strong { font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; }
+.billing-price span { color: var(--muted, #536565); font-size: 12px; }
+.billing-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.billing-form { display: grid; gap: 8px; }
+.billing-form input, .billing-qa select { min-height: 44px; width: 100%; border: 1px solid #a8b8b6; background: var(--surface, #fff); border-radius: 6px; color: var(--ink, #192827); padding: 7px 10px; font: inherit; }
+.billing-form .billing-actions { margin-top: 4px; }
+.billing-qa { border-top: 1px solid var(--rule, #e8eeee); padding-top: 8px; }
+.billing-qa summary { cursor: pointer; padding-block: 8px; }
+.billing-qa label { display: grid; gap: 4px; width: min(280px, 100%); }
+.billing-qa p { margin-top: 6px; }
+
+@media (max-width: 480px) {
+  .billing-body { padding: 15px; }
+  .billing-prices { grid-template-columns: minmax(0, 1fr); }
+  .billing-price { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; align-items: center; }
+  .billing-price .button { grid-column: 2; grid-row: 1 / span 2; }
+}
