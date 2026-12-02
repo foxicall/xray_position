@@ -36,11 +36,11 @@ PWA 安裝與 Service Worker 需 HTTPS 或本機 localhost。首次連線完成�
 
 ## 教材與影像
 
-教材為成人常規定位的繁中教學內容，放射師針對投照、照野、射線、影像判準及解剖標示的逐項審閱仍待完成。模型呈現解剖結構與投照方向的示意，臨床操作依院內規範。3D 不可用時會使用含設備圖層的靜態圖。真實影像依投照別核對，部分案例尚無符合條件的實片，頁面會標示素材狀態。影像例的病變、偏斜或涵蓋限制會註記於該案例。
+教材為成人常規定位的繁中教學內容，放射師針對投照、照野、射線、影像判準及解剖標示的逐項審閱仍待完成。模型呈現解剖結構與投照方向的示意，臨床操作依院內規範。3D 不可用時會使用含設備圖層的靜態圖。47 案皆有實際攝得的 X 光片與解剖標示。薦骨 AP 軸位使用實體骨盆模體的投照影像，供定位與照野練習。影像例的病變、偏斜或涵蓋限制會註記於該案例。
 
 - 胸部 PA 參考 iRadTech 公開示範，膝關節 AP 及多項常規定位參考 CE4RT 可查閱教材。部分其他投照仍待逐項核對。[iRadTech](https://iradtech.com/iradtech-mobile-web-images/) · [CE4RT](https://ce4rt.com/rad-tech-talk/resources/radiographic-positioning-of-the-knee-in-ap-views/)
 - ASRT 已查閱公開課程大綱，個別單元須教材存取權。Radiopaedia 在查核時拒絕存取，條目連結保留於引用欄位。[ASRT](https://www.asrt.org/main/continuing-education/earn-ce/featured-ce/radiography-positioning-guide-institutional) · [Radiopaedia](https://radiopaedia.org/)
-- BodyParts3D 骨骼與 2D 轉繪、Servier Medical Art 插圖，以及 Commons／開放授權期刊實片的作者、來源、授權、修改及查核日，可在 App 的「來源與授權」查閱。日期基準為 2026 年 12 月 1 日。程式的資料表位於 [anatomy.ts](src/data/anatomy.ts) 及 [radiographs.ts](src/data/radiographs.ts)。
+- BodyParts3D 骨骼與 2D 轉繪、Servier Medical Art 插圖，以及 Commons／開放授權期刊實片的作者、來源、授權、修改及查核日，可在 App 的「來源與授權」查閱。原有影像以 2026 年 12 月 1 日為查核基準，六張新增影像於 2026 年 12 月 2 日查核。程式的資料表位於 [anatomy.ts](src/data/anatomy.ts) 及 [radiographs.ts](src/data/radiographs.ts)。
 - IBM Plex Sans 採 SIL Open Font License 1.1，授權全文隨字型提供。Three.js 採 MIT 授權。 [IBM Plex](https://github.com/IBM/plex) · [Three.js](https://github.com/mrdoob/three.js/blob/dev/LICENSE)
 
 ## 公開 PWA 部署
@@ -63,4 +63,4 @@ npm run preview -- --base=/xray_position/
 
 如需本機檢查全部案例與離線素材，可將 `VITE_READONLY_DEPLOY=1` 與 `VITE_READONLY_FIXTURE=1` 合用，輸出到單獨的測試目錄。該建置包含 Pro 正文，僅供本機驗證。
 
-[手機與桌機安裝方式](docs/mobile-install.md) · [收費上架檢核](docs/pre-launch.md)
+[手機與桌機安裝方式](docs/mobile-install.md) · [六案影像與臨床參考查核](docs/imaging-audit.md) · [收費上架檢核](docs/pre-launch.md)

@@ -34,6 +34,78 @@ const rayAngle: Record<string, string> = {
   'calcaneus-axial': '與足長軸約呈頭側 40°',
 };
 
+const checkedOn = '2026-12-02';
+const preceptorBase = 'https://umsystem.pressbooks.pub/proceduresrev/chapter/';
+
+function checkedSource(name: string, url: string, note: string) {
+  return { name, url, note, reviewed_date: checkedOn };
+}
+
+function preceptorSource(chapter: string, note: string) {
+  return checkedSource('University of Missouri · Clinical Preceptor Reference Guide', `${preceptorBase}${chapter}/`, note);
+}
+
+const clinicalUpdate: Record<string, { value: string; sources: ReturnType<typeof checkedSource>[] }> = {
+  'skull-pa': {
+    value: '無角度的後前位可從正面比較額骨、眼眶與顱骨左右輪廓。急性頭部外傷若需影像，依適應症選擇頭部 CT，顱骨平片無法排除顱內傷。',
+    sources: [
+      preceptorSource('skull', 'PA 0° 與 Caldwell 的出射點、眶耳線及岩部骨影位置分別列出。'),
+      checkedSource('ACR／RSNA · Head Trauma', 'https://www.radiologyinfo.org/en/info/acs-head-trauma',
+        '比對急性頭部外傷的影像適應症與顱骨平片限制。'),
+    ],
+  },
+  'ribs-oblique': {
+    value: '斜位用於展開腋側肋段，方便查看局部肋骨皮質。輕微鈍傷疑似單純肋骨骨折時，胸部片通常是初始影像，專用肋骨投照依臨床問題加做。',
+    sources: [
+      checkedSource('Bontrager’s Handbook · Bony Thorax', 'https://clinicalgate.com/bony-thorax/',
+        '比對常用前、後斜位側別、約 45° 轉身、中心位置與橫膈上下的呼吸指示。'),
+      checkedSource('Polish Journal of Radiology · Rib projections',
+        'https://pmc.ncbi.nlm.nih.gov/articles/PMC3529706/', '比對約 45° 的後斜體位、患側靠板及 100 公分 SID。'),
+      checkedSource('CE4RT · 胸部及肋骨投照', 'https://ce4rt.com/positioning/radiographic-positioning-of-the-chest/',
+        '比對腋側肋骨的顯示與上位肋骨的吸氣屏息。'),
+      checkedSource('ACR · Rib Fractures', 'https://acsearch.acr.org/list/GetAppendix?TopicId=108&PanelName=Thoracic',
+        '比對輕微鈍傷的胸部平片與專用肋骨投照適應症。'),
+    ],
+  },
+  'sacrum-ap-axial': {
+    value: '頭側傾角順應薦骨，減少恥骨遮擋與投影縮短，便於看薦翼和薦孔。遇高能量外傷或仍高度懷疑骨折，依外傷流程評估 CT。',
+    sources: [
+      preceptorSource('sacrum-and-coccyx', '比對頭側 15°、恥骨聯合上方約 5 公分與薦髂關節對稱。'),
+      checkedSource('CE4RT · 腰薦椎投照', 'https://ce4rt.com/rad-tech-talk/resources/radiographic-positioning-of-the-lumbar-spine/',
+        '比對仰臥與 15° 中心射線。該教材採恥骨聯合上方 3 公分。'),
+      checkedSource('RadioGraphics · CT of Sacral Fractures', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10333055/',
+        '比對平片漏診限制與高能量外傷的 CT 作用。'),
+    ],
+  },
+  'humerus-ap': {
+    value: '全長正位可評估肱骨幹骨折、內外側移位與成角，並確認兩端關節均已納入。骨折對位需搭配另一個正交方向。',
+    sources: [
+      preceptorSource('humerus', '比對上髁線、垂直的中心射線、全長涵蓋及肩肘影像判準。'),
+      checkedSource('CE4RT · 肩帶與肱骨投照', 'https://ce4rt.com/rad-tech-talk/resources/radiographic-positioning-of-the-shoulder/',
+        '比對手掌旋後、上髁線平行偵測板與肱骨中點定位。'),
+    ],
+  },
+  'clavicle-ap-axial': {
+    value: '頭側射線可將鎖骨骨幹投影到肋骨與肩胛骨上方，便於觀察骨折移位。與無角度 AP 搭配，有助比較重疊處和骨段相對位置。',
+    sources: [
+      preceptorSource('clavicle', '比對 15–30° 頭側、鎖骨中點及胸鎖端到肩鎖端的涵蓋。'),
+      checkedSource('Journal of Personalized Medicine · Midshaft clavicle fractures', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9145303/',
+        '原研究方法使用無角度 AP 與 20° 頭側投照評估鎖骨中段骨折。'),
+    ],
+  },
+  'calcaneus-axial': {
+    value: '蹠背軸位可看跟骨體寬度、載距突及距下關節輪廓，有助評估內外側移位。複雜或疑及關節內的骨折可依臨床問題加用 CT。',
+    sources: [
+      checkedSource('CE4RT · 跟骨蹠背軸位', 'https://ce4rt.com/rad-tech-talk/resources/calcaneus-xray-positioning-guide/',
+        '比對背屈、相對足長軸 40° 頭側、第三蹠骨基底入射及距下關節涵蓋。'),
+      checkedSource('Scientific Reports · Calcaneal axial radiography', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7419310/',
+        '比對背屈程度與射線角度對跟骨寬度、長度和關節顯示的影響。'),
+      checkedSource('Computational and Mathematical Methods in Medicine · Calcaneal axial X-ray',
+        'https://pmc.ncbi.nlm.nih.gov/articles/PMC9270132/', '比對原研究以踝背屈及 35–45° 頭側方向取得跟骨軸位的做法。'),
+    ],
+  },
+};
+
 function lesson(
   id: string,
   region: Region,
@@ -58,6 +130,7 @@ function lesson(
   options.splice(answerPosition, 0, answer);
   const sid = beam.match(/SID (?:約 |為 )?(\d+(?:[–-]\d+)? 公分)/)?.[1] ?? '依設備與院內規範';
   const angle = rayAngle[id] ?? (beam.includes('垂直') && !beam.includes('儘量') ? '垂直於偵測器' : undefined);
+  const update = clinicalUpdate[id];
   const crossCheck = crossChecks.find(({ cases }) => cases.includes(id));
   const zancaReference = {
     name: 'Journal of Clinical Medicine · 雙側 Zanca',
@@ -67,12 +140,14 @@ function lesson(
   return {
     id, region, name, code, projection, english, description, direction, center,
     reviewStatus: 'needs-review' as const,
+    ...(update ? { clinicalValue: update.value } : {}),
     sid,
     ...(angle ? { angle } : {}),
     steps: [positioning, beam, field, quality, error].map((text, index) => ({ title: stepTitles[index], text })),
     quiz: { prompt, options, correct: answerPosition, explanation },
     sources: [
-      ...(crossCheck ? [{ name: 'CE4RT · 公開投照教材', url: `https://ce4rt.com/${crossCheck.path}`, note: crossCheck.note }] : []),
+      ...(update?.sources ?? []),
+      ...(!update && crossCheck ? [{ name: 'CE4RT · 公開投照教材', url: `https://ce4rt.com/${crossCheck.path}`, note: crossCheck.note }] : []),
       ...(id === 'ac-bilateral-ap' ? [zancaReference] : []),
       ...(article ? [{ name: 'Radiopaedia', url: `https://radiopaedia.org/articles/${article}`, note: '投照條目連結，內容待逐項核對。' }] : []),
       { name: 'iRadTech', url: 'https://iradtech.com/', note: '擺位教材入口。' },
@@ -82,13 +157,13 @@ function lesson(
 }
 
 export const expanded = [
-  lesson('skull-pa', 'head', '顱骨', 'PA', '顱骨後前位', 'Skull · PA', '從眼眶與顱骨外緣的對稱性檢查頭部旋轉。', '後 → 前', '鼻根點',
-    '額頭與鼻尖靠近偵測器，正中矢狀面與眶耳線垂直於板面。讓兩側眼角距板面的距離接近。',
-    '中心射線沿正中線由後向前，垂直板面，出射點約在鼻根。常見 SID 為 100 公分，依院內規範調整。',
-    '包含顱頂、雙側顱骨外緣與顱底。',
-    '雙側眼眶與顱骨外緣以中線為準呈對稱。無角度後前位的岩部骨影大致投影在眼眶內。',
-    '一側眼眶至顱骨外緣距離縮小時，檢查頭部是否向一側旋轉。',
-    ['無角度顱骨 PA 判斷旋轉應比較哪裡？', '左右眼眶與顱骨外側緣', '眼眶頂與外耳道的重疊', '雙側上顎竇的液面高度', '正中矢狀面垂直於板面時，兩側眼眶的外緣與同側顱骨外側緣之間距離大致對稱。'], 'skull-pa-view'),
+  lesson('skull-pa', 'head', '顱骨', 'PA', '顱骨後前位', 'Skull · PA', '比對兩側眼眶與岩部骨影，快速辨認旋轉及屈伸。', '後 → 前', '眉間點（出射）',
+    '額頭與鼻尖貼板，讓眶耳線與正中矢狀面垂直板面。避免頭部側傾。',
+    '中心射線垂直板面（0°），沿正中線從眉間點出射。常見 SID 為 100–102 公分，曝光時屏息。',
+    '涵蓋全顱，保留顱頂、顱底、雙側顱骨外緣與眼眶。',
+    '兩側眼眶外緣到同側顱壁距離近似，岩部骨影對稱，投影充滿眼眶。',
+    '眼眶到顱壁左右不等時先修正旋轉。岩部骨影偏低時查眶耳線與管球角度。',
+    ['無角度顱骨 PA 判斷旋轉應比較哪裡？', '左右眼眶與顱骨外側緣', '眼眶頂與外耳道的重疊', '雙側上顎竇的液面高度', '正中矢狀面垂直於板面時，兩側眼眶的外緣與同側顱骨外側緣之間距離大致相等。'], 'skull-pa-view'),
   lesson('skull-lateral', 'head', '顱骨', 'LAT', '顱骨側位', 'Skull · Lateral', '以眼眶頂與外耳道重疊判斷頭部側位。', '側 → 側', '外耳道上方',
     '選定一側靠板，正中矢狀面平行板面，瞳間線垂直板面。需要外傷保護時，由團隊決定水平射線方式。',
     '中心射線垂直板面，對準外耳道上方約 5 公分。常見 SID 為 100 公分。',
@@ -152,13 +227,13 @@ export const expanded = [
     '肺野完整、旋轉與移動少，必要管線可追蹤。判讀心影大小時應考量 AP 幾何放大。',
     '肺尖被截時先檢查偵測器放置高度。心影偏大時先查看投照幾何與病人姿勢。',
     ['比較 AP 床邊與 PA 站立胸片心影前，哪項要納入？', '投影幾何與放大', '照野邊框是否顯示', '曝光後是否翻轉顯示', 'AP 床邊位的心臟離偵測器較遠，SID 也可能比 PA 常規短，兩者都會影響心影放大。'], 'chest-ap-view'),
-  lesson('ribs-oblique', 'thorax', '肋骨', 'OBL', '肋骨斜位', 'Ribs · Oblique', '依目標肋骨側別選擇斜位與涵蓋高度。', '斜向胸壁', '目標肋骨區',
-    '依目標側別選擇前斜或後斜。可安全活動時從約 45° 轉位開始，移開同側上臂並維持平衡。',
-    '中心射線垂直偵測器，對準目標肋區。依肋骨位於橫膈上或下選擇呼吸指示，SID 依院內流程及設備。',
-    '納入有症狀或要求檢查的肋骨全段及鄰近胸壁。',
-    '目標肋骨外側輪廓展開，和脊柱、手臂重疊適度減少。',
-    '目標側未展開時，先核對側別與前、後斜位的配對，再檢查轉位角度。',
-    ['肋骨斜位前應優先確認哪個資訊？', '目標側別與欲涵蓋的肋骨區', '肺尖對稱性已達胸部 PA 標準', '胸片心胸比', '目標側及橫膈上下位置決定選用的體位、中心位置與呼吸指示。'], 'ribs-oblique-view'),
+  lesson('ribs-oblique', 'thorax', '肋骨', 'OBL', '肋骨斜位', 'Ribs · Oblique', '用前斜或後斜展開目標側的腋側肋骨。', '斜向胸壁', '目標側腋中線',
+    '轉身約 45°。常用 AP 後斜法採患側靠板，PA 前斜法採患側離板。以右側為例，分別採右後斜或左前斜。可耐受時移開患側上臂。',
+    '垂直板面，對準目標側肋區，上位約 T7。SID 依立位或臥位的院內流程。橫膈上肋骨吸氣末屏息，下位呼氣末屏息。',
+    '包含患側目標肋段與胸壁。上位約第 1–10 肋，下位約第 9–12 肋。',
+    '腋側肋弓展開，目標肋段可辨且少與脊柱及手臂重疊。肋骨皮質邊緣清晰。',
+    '腋側肋骨重疊時先檢查前後斜位和側別，再調整旋轉。下位肋骨被截去時下移中心及照野。',
+    ['哪一種後斜位可展開右側腋側肋骨？', '右後斜並讓右後胸貼近板面', '左後斜並讓左後胸貼近板面', '正位不旋轉', 'AP 後斜使用患側靠板，所以拍右側採右後斜。若使用 PA 前斜，則採左前斜以使右側離板。'], 'ribs-oblique-view'),
   lesson('tspine-ap', 'thorax', '胸椎', 'AP', '胸椎前後位', 'Thoracic spine · AP', '用棘突與椎弓根位置辨認胸椎旋轉。', '前 → 後', 'T7',
     '依設備採仰臥或直立，肩帶及骨盆置於同一正位，使脊柱中線對準偵測器。',
     '中心射線垂直板面對準 T7，常見 SID 為 100 公分。依設備調整呼吸指令與偵測器放置。',
@@ -208,13 +283,13 @@ export const expanded = [
     '腰椎後緣大致重合，椎體輪廓及椎間隙可辨。',
     '椎體後緣出現雙線時檢查肩、骨盆旋轉及腰側支撐。L5／S1 區難以辨認時回看傾角與涵蓋。',
     ['腰椎側位的兩側椎體後緣應呈現什麼關係？', '大致重疊', '前後清楚分開', '上下交叉', '椎體後緣在側位接近重疊。可辨認的前後雙線是旋轉檢查線索。'], 'lumbar-spine-lateral-view'),
-  lesson('sacrum-ap-axial', 'trunk', '薦椎', 'AP', '薦椎前後軸位', 'Sacrum · AP axial', '認識頭側傾角如何展開薦椎並減少恥骨覆蓋。', '前 → 後，向頭側', '恥骨聯合上方中線',
-    '仰臥，兩側髂前上棘同高。依舒適度及院內規範支撐腿部，避免骨盆旋轉。',
-    '常用中心射線向頭側約 15°，在恥骨聯合上方約 3–5 公分的中線入射。常見 SID 為 100 公分，按個體與設備調整。',
-    '納入整段薦椎及鄰近薦髂關節。',
-    '薦翼與薦孔可辨，左右相對對稱，恥骨明顯遮蔽較少。',
-    '薦椎縮短或恥骨覆蓋明顯時，檢查中心高度與頭側角度。',
-    ['薦椎 AP 軸位常用中心射線向哪一側傾？', '頭側', '尾側', '向一側髂骨', '前後軸位以頭側角度順應薦椎傾斜，可減少投影縮短及與恥骨的重疊。'], 'sacrum-ap-view'),
+  lesson('sacrum-ap-axial', 'trunk', '薦骨', 'AP', '薦骨前後軸位', 'Sacrum · AP axial', '以 15° 頭側投照減少恥骨與薦骨重疊。', '前 → 後，向頭側', '恥骨聯合上方中線',
+    '仰臥置中，兩側髂前上棘距板等高。依舒適度支撐腿部，保持骨盆中立。',
+    '中心射線向頭側約 15°，入射於恥骨聯合上方約 3–5 公分的中線。SID 常用 100–102 公分，依院內流程調整。',
+    '納入薦骨自腰薦交界至薦尖，保留兩側薦髂關節。',
+    '薦骨置中，薦翼及薦孔可辨，兩側薦髂區對稱。恥骨少覆蓋遠端薦骨。',
+    '恥骨遮擋或薦骨縮短時回查頭側傾角與中心高度。左右不對稱時先檢查骨盆旋轉。',
+    ['薦骨 AP 軸位常用中心射線向哪一側傾？', '頭側', '尾側', '向一側髂骨', '約 15° 的頭側角可減少薦骨投影縮短及與恥骨的重疊。'], 'sacrum-ap-view'),
   lesson('hand-pa', 'upper', '手部', 'PA', '手部後前位', 'Hand · PA', '確認腕部到指尖完整，掌指關節展開。', '手背 → 手掌', '第三掌指關節',
     '坐在攝影桌旁，同側手肘屈曲。手掌與手指平貼偵測器，手指略分開，第三指與前臂大致成一直線。',
     '中心射線垂直偵測器，對準第三掌指關節。常見 SID 約 100 公分，依設備調整。',
@@ -271,13 +346,13 @@ export const expanded = [
     '內外肱骨髁大致重疊，鷹嘴側面輪廓與脂肪墊區可辨。',
     '肱骨髁明顯上下分離時先檢查上臂是否抬高或前臂旋轉。外傷時依規範調整設備。',
     ['哪項是肘側位的主要重疊判準？', '內外肱骨髁大致重疊', '橈骨與尺骨全長重疊', '腕骨完全重疊', '肱骨髁大致重疊表示肘接近真側位，便於檢查鷹嘴與脂肪墊。'], 'elbow-lateral-view'),
-  lesson('humerus-ap', 'upper', '肱骨', 'AP', '肱骨前後位', 'Humerus · AP', '以適當涵蓋看清肩至肘的肱骨全長。', '前 → 後', '肱骨骨幹中點',
-    '直立或仰臥，患側上臂靠板。可安全活動時手掌向前，讓肱骨上髁連線平行板面。',
-    '中心射線垂直偵測器，對準肱骨長軸中段。常見 SID 為 100 公分。',
-    '納入肱骨全長、肩關節及肘關節。',
-    '可追蹤肱骨全段皮質與兩端關節，遠端上髁投影無明顯旋轉。',
-    '兩端未同時納入時先核對偵測器大小與方向。疑骨折時保持患肢並按外傷方式配置設備。',
-    ['肱骨 AP 要涵蓋哪些相鄰關節？', '肩和肘', '肩和腕', '肘和腕', '全長肱骨投照須包含肩、肘兩端相鄰關節。'], 'humerus-ap-view'),
+  lesson('humerus-ap', 'upper', '肱骨', 'AP', '肱骨前後位', 'Humerus · AP', '同時納入肩肘，沿肱骨全長檢查皮質與對位。', '前 → 後', '肱骨骨幹中點',
+    '直立或仰臥，患肩靠板。可耐受時患臂略外展、手掌朝前，兩側上髁連線平行板面。',
+    '中心射線垂直板面，對準肱骨骨幹中點。常見 SID 為 100–102 公分。',
+    '納入肱骨全長、肩關節、肘關節及相鄰軟組織。',
+    '可追蹤全段皮質，兩端關節完整。外旋到位時，大結節在近端外側呈切線輪廓，上髁無明顯旋轉。',
+    '漏掉肩或肘時調整中心、板面長向及照野。疑似骨折時保護現有肢位，按院內規範改用可行的投照。',
+    ['肱骨 AP 要涵蓋哪些相鄰關節？', '肩和肘', '肩和腕', '肘和腕', '完整的肱骨全長影像需包括兩端鄰近關節。'], 'humerus-ap-view'),
   lesson('shoulder-ap', 'upper', '肩關節', 'AP', '肩關節前後外旋位', 'Shoulder · AP external rotation', '辨認大結節外側輪廓與近端肱骨旋轉。', '前 → 後', '喙突下方肩關節',
     '直立或仰臥，患肩貼近板面。能安全活動時旋後前臂並外旋肱骨，使肱骨上髁連線平行板面。',
     '中心射線垂直板面，對準喙突下方約 2.5 公分的肩關節區。常見 SID 為 100 公分。',
@@ -292,13 +367,13 @@ export const expanded = [
     '肩峰及喙突形成上方雙臂，肩胛骨形成下方，構成 Y 形。肱骨頭位置可與 Y 交會處比較。',
     '肩胛內外側緣拉開時回查軀幹斜位角度。閱片時先確認幾何對位，再比較肱骨頭位置。',
     ['肩胛 Y 位的 Y 交會附近對應哪個部位？', '肩胛盂', '肩胛下角', '鎖骨內側端', '肩胛盂附近是 Y 的交會，可作為比較肱骨頭位置的基準。'], 'shoulder-lateral-view'),
-  lesson('clavicle-ap-axial', 'upper', '鎖骨', 'AP', '鎖骨前後軸位', 'Clavicle · AP axial', '用頭側射線角度減少鎖骨與上胸結構重疊。', '前 → 後，向頭側', '鎖骨中點',
-    '直立或仰臥，調整板面包含患側鎖骨，雙肩放鬆。保持胸廓中立及頭頸舒適。',
-    '向頭側傾角常約 15–30°，對準鎖骨中點。常見 SID 為 100 公分，依體型與院內規範調整。',
-    '涵蓋鎖骨全長、胸鎖端及肩峰端。',
-    '鎖骨骨幹多數位於肋骨及肩胛骨上方並可追蹤，兩端均納入。',
-    '重疊太多時回查頭側傾角及板面角度。近端或遠端被截時核對鎖骨中點及照野。',
-    ['鎖骨 AP 軸位常向哪個方向傾斜？', '頭側', '尾側', '沿手臂方向', '頭側角度將鎖骨移至上胸骨影上方，減少重疊。'], 'clavicle-ap-axial-view'),
+  lesson('clavicle-ap-axial', 'upper', '鎖骨', 'AP', '鎖骨前後軸位', 'Clavicle · AP axial', '用頭側傾角讓鎖骨骨幹離開上胸重疊。', '前 → 後，向頭側', '鎖骨中點',
+    '直立或仰臥，背面靠板，雙肩放鬆。維持胸廓正位並保護患側。',
+    '射線向頭側約 15–30°，入射於鎖骨中點。SID 常用 100–102 公分。角度依體型調整，常於吸氣末屏息。',
+    '包含鎖骨全長，清楚表現胸鎖端及肩鎖端。',
+    '大部分鎖骨骨幹投影在肋骨與肩胛骨上方。近端可能仍與第一或第二肋重疊。',
+    '骨幹仍被胸廓遮住時回查角度與胸廓旋轉。兩端沒收入時以鎖骨中點重新置中。',
+    ['鎖骨 AP 軸位常向哪個方向傾斜？', '頭側', '尾側', '沿手臂方向', '頭側傾角將鎖骨骨幹投影至上胸結構上方，減少重疊。'], 'clavicle-ap-axial-view'),
   lesson('ac-bilateral-ap', 'upper', '肩鎖關節', 'AP', '雙側肩鎖關節 Zanca 位', 'AC joints · Bilateral Zanca / AP axial', '用同一姿勢與頭側傾角比較兩側肩鎖關節。', '前 → 後，向頭側', '雙側肩鎖關節水平中線',
     '直立，雙肩在板面同一高度，手臂自然垂下，以相同肩位呈現兩側。此處示範無額外負重的比較位。',
     '中心射線對準雙側關節水平的中線，常用頭側約 15°。SID 依院內規範與雙側視野調整。',
@@ -390,11 +465,11 @@ export const expanded = [
     '足弓輪廓可追蹤，跖骨輪廓符合側位並可辨認所需角度端點。投照與負重方向有紀錄。',
     '足跟抬離平台或軀幹轉移重心會改變足弓外觀。先確認可安全承重並維持自然站姿。',
     ['比較兩側負重側片的足弓時，哪項條件必須一致？', '站姿、負重與投照方式', '腳跟抬高的方向', '雙足互相遮住的程度', '足弓會隨負重與擺位改變，左右只有在可比較的負重及幾何下才適合直接對照。'], 'foot-weight-bearing-lateral-view'),
-  lesson('calcaneus-axial', 'lower', '跟骨', 'AXIAL', '跟骨蹠背軸位', 'Calcaneus · Plantodorsal axial', '辨認跟骨體、載距突與距下關節的顯示。', '足底 → 足背，向頭側', '第三蹠骨基底',
-    '仰臥或坐臥，小腿伸直並支撐。視可耐受程度維持足背屈，讓足部長軸與小腿接近直角。',
-    '中心射線由足底經第三蹠骨基底，與足部長軸約呈 40° 頭側角。常見 SID 為 100 公分，以實際背屈及院內規範調整。',
-    '包含全跟骨、載距突、鄰近距下關節及足跟軟組織。',
-    '跟骨不過度縮短，載距突與關節輪廓可辨識，投影無明顯旋轉或移動。',
-    '跟骨縮短時核對足背屈與射線角度是否配合。遇外傷或活動限制依院內替代方案，維持舒適固定。',
-    ['跟骨蹠背軸位中，射線角度必須配合哪項？', '足背屈與足部長軸', '股骨髁後緣', '足弓在負重下的高度', '此軸位的角度以足部長軸為基準。背屈改變時，需一起核對射線角度及可採的替代方式。'], 'calcaneus-axial-view'),
+  lesson('calcaneus-axial', 'lower', '跟骨', 'AXIAL', '跟骨蹠背軸位', 'Calcaneus · Plantodorsal axial', '看跟骨體、載距突和距下關節，辨認內外翻。', '足底 → 足背，向頭側', '第三蹠骨基底',
+    '仰臥或坐臥，伸膝並支撐小腿。可耐受時讓足背屈至足長軸與小腿接近直角，避免內外旋。',
+    '中心射線由足底經第三蹠骨基底，相對足長軸向頭側約 40°。SID 常用 100 公分，依可達背屈及院內流程調整。',
+    '涵蓋全跟骨、載距突、距下關節及足跟軟組織。',
+    '跟骨體無過度縮短，載距突與距下關節輪廓可辨，無明顯內外旋及移動。',
+    '跟骨縮短時先核對足背屈與射線角度。有疼痛或外傷時維持支撐，依流程使用替代體位。',
+    ['跟骨蹠背軸位的中心射線角度以何者為基準？', '足部長軸', '小腿骨幹', '偵測器長邊', '約 40° 頭側以足部長軸為基準。背屈角度改變時，需一起檢查射線與足的相對方向。'], 'calcaneus-axial-view'),
 ];

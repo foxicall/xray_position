@@ -462,6 +462,7 @@ dialog::backdrop { background: #101c1bbe; }
 .plate-details summary:focus-visible, .full-audit summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .plate-details summary svg { width: 16px; height: 16px; color: var(--muted); }
 .plate-details p { line-height: 1.65; margin: 0 0 12px; }
+.clinical-value { margin-top: 10px; }
 .plate-details dl { display: flex; flex-wrap: wrap; gap: 9px 15px; margin: 0 0 10px; }
 .plate-details dt { font-size: 11px; }
 .plate-details dd { margin: 1px 0 0; font-weight: 600; color: var(--ink); }

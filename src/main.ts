@@ -11,7 +11,7 @@ import { core } from './data/core';
 import generated from './data/catalog.generated.json';
 import { anatomyAssets, anatomyFor, imageAssets, mediaFor, radiographFor, resourceURL } from './data/assets';
 import { loadPro, offlineLessons, cacheContentPack, clearContentPacks, supportsContentPack, type ContentEntitlement } from './data/access';
-import { catalogSchema, lessonsSchema, regions, regionSchema, type AssetAudit, type CatalogEntry, type Lesson } from './data/schema';
+import { catalogSchema, lessonsSchema, regions, regionSchema, type AssetAudit, type CatalogEntry, type Lesson, type RadiographRecord } from './data/schema';
 import { study } from './state';
 import { installApp, offlinePackStatus, onPwaStateChange, pwaState, registerPwa, saveOfflinePack } from './pwa';
 
@@ -274,9 +274,16 @@ function renderQuiz(value: Lesson, trigger?: HTMLElement) {
     </div>`, 'quiz', trigger);
 }
 
-function auditMarkup(record: AssetAudit, title: string) {
+function auditMarkup(record: AssetAudit, title: string, notes: string[] = []) {
   return `<li><strong>${esc(title)}</strong><small>${esc(record.author)} · ${record.license_url ? link(record.license_url, record.license) : esc(record.license)}
-    · ${link(record.source_url, '原始素材')}<br>${esc(record.modification_note)}<br>查核日期 <time datetime="${record.reviewed_date}">${record.reviewed_date}</time></small></li>`;
+    · ${link(record.source_url, '原始素材')}<br>${esc(record.modification_note)}<br>查核日期 <time datetime="${record.reviewed_date}">${record.reviewed_date}</time>${notes.map(note => `<br>${esc(note)}`).join('')}</small></li>`;
+}
+
+function radiographAudit(record: RadiographRecord, title: string) {
+  const notes = record.projection_verification ? [record.projection_verification] : [];
+  if (record.subject_type === 'phantom') notes.push('實體模體攝影，供擺位幾何與照野練習。');
+  if (record.landmarks?.length) notes.push(record.label_review_status === 'reviewed' ? '解剖標示已由放射師覆核。' : '解剖標示待放射師覆核。');
+  return auditMarkup(record, title, notes);
 }
 
 function openCredits(trigger: HTMLElement) {
@@ -289,16 +296,16 @@ function openCredits(trigger: HTMLElement) {
       ...(asset.posterAudit ? [auditMarkup(asset.posterAudit, `${asset.title} · 2D`)] : []),
       ...(asset.illustrationAudit ? [auditMarkup(asset.illustrationAudit, asset.illustrationTitle ?? asset.title)] : []),
     ] : []),
-    ...Object.entries(imageAssets).flatMap(([id, asset]) => asset ? [auditMarkup(asset, available.get(id)?.projection ?? id)] : []),
+    ...Object.entries(imageAssets).flatMap(([id, asset]) => asset ? [radiographAudit(asset, available.get(id)?.projection ?? id)] : []),
   ].join('');
   dialog.open('教材來源與授權', `<div class="dialog-body credits">
     <h3>${esc(entry.projection)}</h3>
     <p>繁中教材為教學草稿，放射師審閱待完成。模型用於理解相對位置。完整操作依投照重點及院內規範。</p>
-    <ul>${current?.sources.map((source) => `<li>${link(source.url, source.name)}<small>${esc(source.note)}</small></li>`).join('') ?? ''}
+    <ul>${current?.sources.map((source) => `<li>${link(source.url, source.name)}<small>${esc(source.note)}${source.reviewed_date ? `<br>查閱日期 <time datetime="${source.reviewed_date}">${source.reviewed_date}</time>` : ''}</small></li>`).join('') ?? ''}
       ${bone ? auditMarkup(bone.modelAudit, `${bone.title} · 3D`) : ''}
       ${bone?.posterAudit ? auditMarkup(bone.posterAudit, `${bone.title} · 2D`) : ''}
       ${bone?.illustrationAudit ? auditMarkup(bone.illustrationAudit, bone.illustrationTitle ?? bone.title) : ''}
-      ${image ? auditMarkup(image, '真實 X 光參考影像') : ''}</ul>
+      ${image ? radiographAudit(image, '真實 X 光參考影像') : ''}</ul>
     <details class="full-audit"><summary>全部圖像與模型授權</summary><ul>${fullAudit}</ul></details>
     </div>`, 'credits', trigger);
 }
@@ -337,7 +344,7 @@ function openImage(trigger: HTMLElement) {
       ${image.landmarks?.length ? toggle('labels', '解剖標示', study.labels) : ''}
     </div>
     <div class="xray-stage">${radiographMarkup(image, entry.projection, study.labels, true)}</div>
-    <p>參考影像 · ${link(image.source_url, imageSource(image.source_url))}</p>
+    <p>${image.subject_type === 'phantom' ? '實體模體攝影' : '參考影像'} · ${link(image.source_url, imageSource(image.source_url))}</p>
   </div>`, 'xray', trigger);
   xrayZoom = connectRadiograph(required('.radiograph-inspect', dialog.node), (zoom) => {
     required('.zoom-level', dialog.node).textContent = `${Math.round(zoom * 100)}%`;

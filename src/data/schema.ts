@@ -34,6 +34,7 @@ export const lessonSchema = z.object({
   projection: text,
   english: text,
   description: text,
+  clinicalValue: text.optional(),
   direction: text,
   center: text,
   sid: text.optional(),
@@ -47,7 +48,7 @@ export const lessonSchema = z.object({
     correct: z.number().int().nonnegative(),
     explanation: text,
   }).refine(({ options, correct }) => correct < options.length, '正確選項超出題目範圍'),
-  sources: z.array(z.object({ name: text, url: webURL, note: text })).min(1),
+  sources: z.array(z.object({ name: text, url: webURL, note: text, reviewed_date: date.optional() })).min(1),
 });
 export type Lesson = z.infer<typeof lessonSchema>;
 
@@ -64,10 +65,16 @@ export type CatalogEntry = z.infer<typeof catalogEntrySchema>;
 export const landmarkSchema = z.object({
   label: text, x: z.number().min(0).max(100), y: z.number().min(0).max(100), side: z.enum(['left', 'right']),
 });
+const verifiedImageLicenses = new Set(['CC0 1.0', 'CC BY 4.0', 'CC BY-SA 4.0', 'Public domain']);
 export const radiographSchema = auditSchema.extend({
   file: text, width: z.number().int().positive(), height: z.number().int().positive(),
   license_url: webURL.optional(), quality_note: text.optional(), landmarks: z.array(landmarkSchema).optional(),
-});
+  projection_verification: text.optional(),
+  subject_type: z.enum(['patient', 'phantom']).optional(),
+  label_review_status: z.enum(['pending', 'reviewed']).optional(),
+}).refine((record) => !record.projection_verification || (
+  verifiedImageLicenses.has(record.license) && Boolean(record.license_url && record.label_review_status && record.landmarks?.length)
+), '已核對投照方式的實片須符合指定商用授權，並附授權連結、解剖標示及覆核狀態');
 export type RadiographRecord = z.infer<typeof radiographSchema>;
 
 export const anatomySchema = z.object({

@@ -3,11 +3,12 @@ import { resourceURL } from '../data/assets';
 import { esc, required } from './html';
 
 export function radiographMarkup(image: RadiographRecord, projection: string, labels: boolean, expanded = false) {
+  const subject = image.subject_type === 'phantom' ? '模體 X 光影像' : '真實 X 光參考影像';
   return `
     <div class="radiograph-frame ${expanded ? 'radiograph-inspect' : ''}" style="--image-ratio:${image.width / image.height}"
       ${expanded ? 'tabindex="0" role="group" aria-label="影像檢視。放大後可拖曳，或按方向鍵移動。"' : ''}>
       <div class="radiograph-photo">
-        <img draggable="false" src="${esc(resourceURL(image.file))}" width="${image.width}" height="${image.height}" alt="${esc(projection)}真實 X 光參考影像">
+        <img draggable="false" src="${esc(resourceURL(image.file))}" width="${image.width}" height="${image.height}" alt="${esc(projection)}${subject}">
         <ul class="landmarks" ${labels ? '' : 'hidden'}>
           ${(image.landmarks ?? []).map(({ x, y, label, side }) => `<li class="landmark ${side}" style="--x:${x}%;--y:${y}%"><span>${esc(label)}</span></li>`).join('')}
         </ul>

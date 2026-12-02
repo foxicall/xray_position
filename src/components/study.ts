@@ -74,7 +74,7 @@ export function renderStudy(lesson: Lesson, entry: CatalogEntry, bone: AnatomyRe
       </figure>
       <figure class="plate">
         <div class="plate-header">
-          <h2>${icon('image')}實際 X 光片</h2>
+          <h2>${icon('image')}${image?.subject_type === 'phantom' ? '模體 X 光片' : '實際 X 光片'}</h2>
           ${hasLabels ? toggle('labels', '解剖標示', options.labels) : ''}
         </div>
         ${image ? `<div class="stage xray-stage">
@@ -86,7 +86,10 @@ export function renderStudy(lesson: Lesson, entry: CatalogEntry, bone: AnatomyRe
         </figcaption>
         <details class="plate-details">
           <summary>${icon('check')} 影像判讀與使用說明</summary>
-          <p>診斷上未見異常與擺位合格是兩個判斷。請依涵蓋、旋轉、動作與曝光逐項評估。${image?.quality_note ? esc(image.quality_note) : ''}</p>
+          <p>診斷上未見異常與擺位合格是兩個判斷。請依涵蓋、旋轉、動作與曝光逐項評估。</p>
+          ${image?.quality_note ? `<p>${esc(image.quality_note)}</p>` : ''}
+          ${image?.projection_verification ? `<p>${esc(image.projection_verification)}</p>` : ''}
+          ${hasLabels ? `<p>解剖標示${image?.label_review_status === 'reviewed' ? '已由放射師覆核' : '待放射師覆核'}。</p>` : ''}
           <button class="text-button" data-action="${entry.pro ? 'compare' : 'show-quality'}">${entry.pro ? '開啟合格與錯誤對照' : '看這個案例的影像判準'} ${icon('arrow')}</button>
         </details>
       </figure>
@@ -100,6 +103,7 @@ export function renderStudy(lesson: Lesson, entry: CatalogEntry, bone: AnatomyRe
         </div>
         ${lesson.steps.map(({ text }, i) => `<div role="tabpanel" id="step-panel-${i}" aria-labelledby="step-tab-${i}" tabindex="0" ${i === 0 ? '' : 'hidden'}><p>${esc(text)}</p></div>`).join('')}
       </div>
+      ${lesson.clinicalValue ? `<details class="plate-details clinical-value"><summary>何時用這個投照</summary><p>${esc(lesson.clinicalValue)}</p></details>` : ''}
     </section>
     <footer class="lesson-footer">
       <span>成人常規投照教學 · 臨床操作請依院內規範</span>
